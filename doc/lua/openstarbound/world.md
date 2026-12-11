@@ -16,9 +16,15 @@ Returns whether the script is running on the server or client.
 
 ---
 
-#### `void` world.wire(`Vec2I` outputPosition, `int` outputIndex, `Vec2I` inputPosition, `int` inputIndex)
+#### `void` world.addWire(`Vec2I` outputPosition, `int` outputIndex, `Vec2I` inputPosition, `int` inputIndex)
 
 Attempts a wire connection between the two objects positioned at `outputPosition` and `inputPosition`. The `outputIndex` and `inputIndex` parameters specify which output and input nodes to connect.
+
+---
+
+#### `void` world.wire(`Vec2I` outputPosition, `int` outputIndex, `Vec2I` inputPosition, `int` inputIndex)
+
+Identical to `world.addWire`. Only exists to act as an alias for compatibility.
 
 ---
 
@@ -86,7 +92,7 @@ The following additional world bindings are available only for scripts running o
 
 ---
 
-#### List<EntityId> world.players()
+#### `List<EntityId>` world.players()
 
 A client version of the server binding. Returns every player loaded on the client world.
 
@@ -101,6 +107,12 @@ Returns the entity ID of the client world's main player. Returns `nil` if this i
 #### `Vec2F` world.entityAimPosition(`entityId` entityId)
 
 Returns the current cursor aim position of the specified entity.
+
+---
+
+#### `void` world.disconnectWires(`Vec2I` objectPosition, `String` nodeType, `int` nodeIndex)
+
+Attempts to remove all wire connectioned to the specified wire node for the object at `objectPosition`. `nodeType` can be either `"input"` or `"output"`.
 
 ---
 
@@ -180,6 +192,12 @@ Returns a json object containing configuation values for the biome generated at 
 #### `Json` world.blockInfoAt(`Vec2I` position)
 
 Returns a json object containing information about the position in the world's template.
+
+---
+
+#### `void` world.removeWire(`Vec2I` outputPosition, `int` outputIndex, `Vec2I` inputPosition, `int` inputIndex)
+
+Attempts to remove a wire connection between the two objects positioned at `outputPosition` and `inputPosition`. The `outputIndex` and `inputIndex` parameters specify which output and input nodes to disconnect.
 
 ---
 

@@ -416,6 +416,14 @@ namespace LuaBindings {
       callbacks.registerCallback("wire", [clientWorld](Vec2I outputPosition, size_t outputIndex, Vec2I inputPosition, size_t inputIndex) {
         clientWorld->wire(outputPosition, outputIndex, inputPosition, inputIndex);
       });
+      callbacks.registerCallback("addWire", [clientWorld](Vec2I outputPosition, size_t outputIndex, Vec2I inputPosition, size_t inputIndex) {
+        clientWorld->wire(outputPosition, outputIndex, inputPosition, inputIndex);
+      });
+      callbacks.registerCallback("disconnectWires", [clientWorld](Vec2I position, String nodeType, size_t nodeIndex) {
+        if (nodeType == "input" || nodeType == "output") {
+          clientWorld->disconnectAllWires(position, WireNode{nodeType == "input" ? WireDirection::Input : WireDirection::Output, nodeIndex});
+        }
+      });
       callbacks.registerCallback("permissionConnection", [clientWorld]() {
         return clientWorld->connection();
       });
@@ -463,6 +471,16 @@ namespace LuaBindings {
       callbacks.registerCallback("wire", [serverWorld,caller](Vec2I outputPosition, size_t outputIndex, Vec2I inputPosition, size_t inputIndex) {
         if (serverWorld->connectionHasPermission(callerConnection(caller), WorldPermissionType::Build))
           serverWorld->wire(outputPosition, outputIndex, inputPosition, inputIndex);
+      });
+
+      callbacks.registerCallback("addWire", [serverWorld,caller](Vec2I outputPosition, size_t outputIndex, Vec2I inputPosition, size_t inputIndex) {
+        if (serverWorld->connectionHasPermission(callerConnection(caller), WorldPermissionType::Build))
+          serverWorld->wire(outputPosition, outputIndex, inputPosition, inputIndex);
+      });
+
+      callbacks.registerCallback("removeWire", [serverWorld,caller](Vec2I outputPosition, size_t outputIndex, Vec2I inputPosition, size_t inputIndex) {
+        if (serverWorld->connectionHasPermission(callerConnection(caller), WorldPermissionType::Build))
+          serverWorld->removeWire(outputPosition, outputIndex, inputPosition, inputIndex);
       });
 
       callbacks.registerCallback("flyingType", [serverWorld]() -> String { return FlyingTypeNames.getRight(serverWorld->sky()->flyingType()); });

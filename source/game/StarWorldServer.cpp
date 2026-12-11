@@ -3152,4 +3152,15 @@ void WorldServer::wire(Vec2I const& outputPosition, size_t outputIndex, Vec2I co
   }
 }
 
+void WorldServer::removeWire(Vec2I const& outputPosition, size_t outputIndex, Vec2I const& inputPosition, size_t inputIndex) {
+  WireConnection output = {outputPosition, outputIndex};
+  WireConnection input = {inputPosition, inputIndex};
+  for (auto source : atTile<WireEntity>(input.entityLocation)) {
+    for (auto target : atTile<WireEntity>(output.entityLocation)) {
+      source->removeNodeConnection(WireNode{WireDirection::Input, input.nodeIndex}, output);
+      target->removeNodeConnection(WireNode{WireDirection::Output, output.nodeIndex}, input);
+    }
+  }
+}
+
 }
